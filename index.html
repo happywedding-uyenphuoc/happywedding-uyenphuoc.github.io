@@ -269,7 +269,14 @@ main,.footer{animation:none}
 body.opening main{animation:mainIn 1.2s ease both}
 @keyframes mainIn{from{opacity:0}to{opacity:1}}
 .petal{position:fixed;left:0;top:0;z-index:50;pointer-events:none;border-radius:100% 0 100% 0;will-change:transform,opacity;box-shadow:inset -2px -2px 4px #ffffff70}
-@media(prefers-reduced-motion:reduce){.cover-card,.open-btn:after{animation:none}}
+/* COVER TYPE TWEAKS: larger names, uppercase invitation line, clearer open button */
+.cover .names{font-size:clamp(54px,12.5vw,80px)}
+.cover .invited{font:600 15px/1.5 'Be Vietnam Pro',sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#5a4a3c;margin:4px 0 26px}
+#openInvite{background:var(--wine);color:#fffdf8;border:1px solid var(--wine);padding:16px 40px;font-size:12px;font-weight:600;letter-spacing:.22em;box-shadow:0 6px 18px #5635302e;animation:btnPulse 2.6s ease-in-out 1.6s infinite}
+#openInvite:hover{background:#452a26;border-color:#452a26}
+@keyframes btnPulse{0%,100%{box-shadow:0 6px 18px #5635302e,0 0 0 0 #56353033}50%{box-shadow:0 6px 18px #5635302e,0 0 0 9px #56353000}}
+@media(max-width:520px){.cover .invited{font-size:13px;letter-spacing:.22em}#openInvite{padding:15px 34px}}
+@media(prefers-reduced-motion:reduce){.cover-card,.open-btn:after,#openInvite{animation:none}}
 
 </style>
 </head>
