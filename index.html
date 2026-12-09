@@ -10,7 +10,7 @@
 @font-face{font-family:'HY-Harony';src:url('assets/fonts/hy-harony.ttf') format('truetype');font-display:swap}
 @font-face{font-family:'BDScript-Bold';src:url('assets/fonts/bdscript-bold.ttf') format('truetype');font-display:swap}
 @font-face{font-family:'1FTVHFGesco';src:url('assets/fonts/gesco.ttf') format('truetype');font-display:swap}
-:root{--paper:#fffdf8;--soft:#f7f3e9;--ink:#4b302d;--muted:#8a7770;--line:#d8c9b7;--gold:#b99b69;--wine:#7b2436;--cream:#f3e4c5;--sand:#d9bd9b;--brown:#795446;--sage:#b8cfb2}
+:root{--paper:#fffdf8;--soft:#f7f3e9;--ink:#4b302d;--muted:#8a7770;--line:#d8c9b7;--gold:#b99b69;--wine:#563530;--cream:#f3e4c5;--sand:#d9bd9b;--brown:#795446;--sage:#b8cfb2}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--soft);color:var(--ink);font-family:'Be Vietnam Pro',sans-serif}
 button,input,textarea,select{font:inherit}.music{position:fixed;right:18px;bottom:18px;z-index:20;border:1px solid var(--line);background:#fff;color:#766448;width:46px;height:46px;border-radius:50%;box-shadow:0 5px 22px #00000012;cursor:pointer;font-size:18px}
 .cover{min-height:100svh;background:var(--soft);display:grid;place-items:center;padding:32px 18px;position:relative;overflow:hidden;color:var(--ink)}
@@ -97,14 +97,14 @@ p{line-height:1.8;font-size:13px}.intro{max-width:560px;margin:0 auto;color:#777
 .invite-card .role-label{font-size:9px;letter-spacing:.2em;color:#9b826f}
 .invite-card .card-amp{font:italic 25px 'Cormorant Garamond',serif;color:#b99b69;margin:10px 0}
 .invite-card .card-rule{width:66px;height:1px;background:#c9ad8c;margin:20px auto}
-.invite-card .card-date{font:500 43px/1 'Cormorant Garamond',serif;color:#7b2436;margin:7px 0}
+.invite-card .card-date{font:500 43px/1 'Cormorant Garamond',serif;color:#563530;margin:7px 0}
 .invite-card .date-sub{font-size:10px;color:#8a7770;letter-spacing:.08em;line-height:1.7}
 .invite-card .card-place{font-size:11px;font-weight:600;line-height:1.7;color:#5b4038;margin:8px 0}
-.invite-card .card-time{font:500 31px 'Cormorant Garamond',serif;color:#7b2436}
+.invite-card .card-time{font:500 31px 'Cormorant Garamond',serif;color:#563530}
 .invite-card .card-bottom{font:italic 17px/1.5 'Cormorant Garamond',serif;color:#8b7168;margin-top:24px}
 .invite-card .dress-row{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:16px}
 .invite-card .dress-dot{width:24px;height:10px;border-radius:8px;border:1px solid #0000000c}
-.invite-card .dress-dot:nth-child(1){background:#7b2436}.invite-card .dress-dot:nth-child(2){background:#f3e4c5}.invite-card .dress-dot:nth-child(3){background:#d9bd9b}.invite-card .dress-dot:nth-child(4){background:#795446}.invite-card .dress-dot:nth-child(5){background:#b8cfb2}
+.invite-card .dress-dot:nth-child(1){background:#563530}.invite-card .dress-dot:nth-child(2){background:#f3e4c5}.invite-card .dress-dot:nth-child(3){background:#d9bd9b}.invite-card .dress-dot:nth-child(4){background:#795446}.invite-card .dress-dot:nth-child(5){background:#b8cfb2}
 .invite-card .card-monogram{width:min(78%,300px);height:125px;object-fit:contain;margin:14px auto 0}
 .invite-card .date-layout{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;width:100%;margin:22px 0}
 .invite-card .date-number{font:400 44px/.9 'Cormorant Garamond',serif;color:#c7b69f;letter-spacing:-.05em}
@@ -113,7 +113,7 @@ p{line-height:1.8;font-size:13px}.intro{max-width:560px;margin:0 auto;color:#777
 .invite-card .event-columns{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin:18px 0}
 .invite-card .event-columns>div{padding:12px 8px;border-top:1px solid #d7c7b4;border-bottom:1px solid #d7c7b4}
 .invite-card .event-columns small{font-size:9px;letter-spacing:.12em;color:#8a7770}
-.invite-card .event-columns strong{display:block;font:500 31px 'Cormorant Garamond',serif;color:#7b2436;margin:5px 0}
+.invite-card .event-columns strong{display:block;font:500 31px 'Cormorant Garamond',serif;color:#563530;margin:5px 0}
 .invite-card .closing{font-size:10px;letter-spacing:.06em;font-weight:600;line-height:1.8;color:#795446;margin:20px 0 0}
 .invite-page-heading{font:italic 19px '1FTVHFGesco',serif;color:#927b68;margin:0 0 12px}
 .exact-print-pages{width:100%;max-width:520px;gap:26px}
@@ -126,36 +126,36 @@ p{line-height:1.8;font-size:13px}.intro{max-width:560px;margin:0 auto;color:#777
 /* Event schedule page: matching the original invitation palette and typography. */
 .event-page{padding:58px 18px 64px;background:var(--soft);text-align:center}
 .event-shell{width:100%;max-width:520px;min-width:0;margin:0 auto;padding:34px 24px 30px;background:#fffdf8;border:1px solid #d8c9b7;outline:1px solid #eee5d8;outline-offset:6px;box-sizing:border-box}
-.event-title{font:500 clamp(28px,6vw,39px)/1.15 'Cormorant Garamond',serif;color:#7b2436;margin:0 0 24px}
-.event-time{font:600 clamp(34px,8vw,46px)/1 'Cormorant Garamond',serif;color:#7b2436;margin:0 0 24px}
-.event-date-line{display:flex;justify-content:center;align-items:center;gap:18px;color:#7b2436;margin:0 auto 14px}
+.event-title{font:500 clamp(28px,6vw,39px)/1.15 'Cormorant Garamond',serif;color:#563530;margin:0 0 24px}
+.event-time{font:600 clamp(34px,8vw,46px)/1 'Cormorant Garamond',serif;color:#563530;margin:0 0 24px}
+.event-date-line{display:flex;justify-content:center;align-items:center;gap:18px;color:#563530;margin:0 auto 14px}
 .event-date-line .weekday,.event-date-line .month{font:500 clamp(15px,3.5vw,22px) 'Cormorant Garamond',serif}
 .event-date-line .day{font:600 clamp(48px,11vw,64px)/.95 'Cormorant Garamond',serif}
-.event-date-line .sep{height:26px;width:1px;background:#c7a9a1}
-.event-year{font:500 30px 'Cormorant Garamond',serif;color:#7b2436;margin:12px 0 8px}
+.event-date-line .sep{height:26px;width:1px;background:#d8c9b7}
+.event-year{font:500 30px 'Cormorant Garamond',serif;color:#563530;margin:12px 0 8px}
 .event-lunar{font:400 16px 'Cormorant Garamond',serif;color:#795446;margin:8px 0 24px}
 .event-schedule{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:430px;margin:24px auto 28px}
 .event-schedule>div{padding:13px 8px;border-top:1px solid #d7c7b4;border-bottom:1px solid #d7c7b4}
 .event-schedule span{display:block;font-size:11px;letter-spacing:.08em;color:#795446}
-.event-schedule strong{display:block;font:600 30px 'Cormorant Garamond',serif;color:#7b2436;margin-top:4px}
-.event-calendar{width:100%;max-width:500px;min-width:0;margin:24px auto 22px;border:1px solid #d8bcb7;border-radius:12px;overflow:hidden;color:#7b2436}
-.event-calendar-head{padding:13px;font:600 20px 'Cormorant Garamond',serif;border-bottom:1px solid #d8bcb7}
+.event-schedule strong{display:block;font:600 30px 'Cormorant Garamond',serif;color:#563530;margin-top:4px}
+.event-calendar{width:100%;max-width:500px;min-width:0;margin:24px auto 22px;border:1px solid #d8c9b7;border-radius:12px;overflow:hidden;color:#563530}
+.event-calendar-head{padding:13px;font:600 20px 'Cormorant Garamond',serif;border-bottom:1px solid #d8c9b7}
 .event-week,.event-days{display:grid;grid-template-columns:repeat(7,1fr)}
-.event-week span{padding:10px 0;color:#a1817b;font:500 13px 'Cormorant Garamond',serif;border-bottom:2px solid #7b2436}
+.event-week span{padding:10px 0;color:#9a8576;font:500 13px 'Cormorant Garamond',serif;border-bottom:2px solid #563530}
 .event-days span{min-height:48px;display:grid;place-items:center;font:500 15px 'Cormorant Garamond',serif}
 .event-days .blank{visibility:hidden}
 .event-days .wedding-day{position:relative;color:#fff;font-weight:700;z-index:0}
-.event-days .wedding-day:before{content:'♥';position:absolute;z-index:-1;color:#7b2436;font-size:43px;line-height:1}
+.event-days .wedding-day:before{content:'♥';position:absolute;z-index:-1;color:#563530;font-size:43px;line-height:1}
 .event-countdown-label{font:italic 18px 'Cormorant Garamond',serif;color:#927b68;margin:24px 0 8px}
 .event-countdown{display:flex;justify-content:center;gap:9px;max-width:100%;margin:0 auto 26px;flex-wrap:nowrap}
 .event-countdown .timebox{width:72px;padding:10px 4px;border:1px solid #e2d7cf;background:#fff}
-.event-countdown .timebox strong{font:600 27px 'Cormorant Garamond',serif;color:#7b2436;display:block}
+.event-countdown .timebox strong{font:600 27px 'Cormorant Garamond',serif;color:#563530;display:block}
 .event-countdown .timebox span{font-size:9px;letter-spacing:.08em;color:#8a7770}
 .event-venue{font:600 16px/1.6 'Be Vietnam Pro',sans-serif;color:#5b4038;margin:22px 0 5px}
 .event-address{font:400 14px/1.7 'Be Vietnam Pro',sans-serif;color:#795e58;margin:0 auto 18px;max-width:520px}
-.map-toggle{display:inline-block;border:1px solid #7b2436;background:#7b2436;color:#fffdf8;padding:13px 26px;font:500 11px 'Be Vietnam Pro',sans-serif;letter-spacing:.12em;cursor:pointer;margin:5px 6px}
-.map-toggle:hover{background:#64202e}
-.map-directions{display:inline-block;color:#7b2436;text-decoration:none;border-bottom:1px solid #b99b69;padding:8px 3px;font-size:11px;letter-spacing:.08em;margin:5px 6px}
+.map-toggle{display:inline-block;border:1px solid #563530;background:#563530;color:#fffdf8;padding:13px 26px;font:500 11px 'Be Vietnam Pro',sans-serif;letter-spacing:.12em;cursor:pointer;margin:5px 6px}
+.map-toggle:hover{background:#452a26}
+.map-directions{display:inline-block;color:#563530;text-decoration:none;border-bottom:1px solid #b99b69;padding:8px 3px;font-size:11px;letter-spacing:.08em;margin:5px 6px}
 .map-frame-wrap{display:none;margin:20px auto 0;max-width:560px;border:1px solid #d8c9b7;padding:5px;background:#fff}
 .map-frame-wrap.open{display:block}
 .map-frame-wrap iframe{display:block;width:100%;height:340px;border:0}
@@ -239,8 +239,8 @@ main > .section.soft{
 .event-page .event-week span{color:#a18b80;border-bottom-color:var(--wine)}
 .event-page .event-date-line .sep{background:var(--line)}
 .event-page .event-schedule>div{border-color:var(--line)}
-.event-page .event-calendar{border-color:#d8bcb7}
-.event-page .event-calendar-head{border-bottom-color:#d8bcb7}
+.event-page .event-calendar{border-color:#d8c9b7}
+.event-page .event-calendar-head{border-bottom-color:#d8c9b7}
 .event-page .event-days .wedding-day{color:#fff}
 .event-page .event-days .wedding-day:before{color:var(--wine)}
 .event-page .event-countdown-label{color:var(--muted)}
@@ -250,12 +250,30 @@ main > .section.soft{
   border-color:var(--wine);background:var(--wine);color:var(--paper);
   font-family:'Be Vietnam Pro',sans-serif;
 }
-.event-page .map-toggle:hover{background:#64202e}
+.event-page .map-toggle:hover{background:#452a26}
 .event-page .map-directions{color:var(--wine);border-bottom-color:var(--gold);font-family:'Be Vietnam Pro',sans-serif}
+
+/* COVER AS A SEPARATE OPENING PAGE + PETAL BURST */
+body.locked{overflow:hidden}
+body.locked main,body.locked .footer,body.locked .music{display:none}
+.cover{position:fixed;inset:0;z-index:30;min-height:0;height:100%;overflow-y:auto;place-items:initial;transition:opacity 1s ease,visibility 1s ease}
+.cover-card{margin:auto;transition:transform 1s ease,opacity 1s ease;animation:coverIn 1.1s ease both}
+.cover.opened{opacity:0;visibility:hidden;pointer-events:none}
+.cover.opened .cover-card{transform:scale(1.05)}
+.cover.gone{display:none}
+@keyframes coverIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.open-btn{position:relative;overflow:hidden}
+.open-btn:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#f3e4c580 50%,transparent 70%);transform:translateX(-100%);animation:btnShine 3.2s ease-in-out 1.4s infinite}
+@keyframes btnShine{0%{transform:translateX(-100%)}45%,100%{transform:translateX(100%)}}
+main,.footer{animation:none}
+body.opening main{animation:mainIn 1.2s ease both}
+@keyframes mainIn{from{opacity:0}to{opacity:1}}
+.petal{position:fixed;left:0;top:0;z-index:50;pointer-events:none;border-radius:100% 0 100% 0;will-change:transform,opacity;box-shadow:inset -2px -2px 4px #ffffff70}
+@media(prefers-reduced-motion:reduce){.cover-card,.open-btn:after{animation:none}}
 
 </style>
 </head>
-<body>
+<body class="locked">
 <section class="cover" id="cover">
   <div class="cover-card">
     <img class="logo" src="assets/monogram-up.png" alt="Monogram U P">
@@ -265,7 +283,7 @@ main > .section.soft{
     <div class="cover-date">20 · 12 · 2026</div>
     <div class="invited">Trân trọng kính mời</div>
     <button class="open-btn" id="openInvite">MỞ THIỆP MỜI</button>
-    <div class="scrollhint">A DAY TO REMEMBER · SCROLL TO EXPLORE</div>
+    <div class="scrollhint">A DAY TO REMEMBER</div>
   </div>
 </section>
 <main id="invitation">
@@ -390,7 +408,47 @@ restartAlbumTimer();
 const music=document.getElementById('bgMusic'), musicBtn=document.getElementById('musicBtn');
 let playing=false;
 async function playMusic(){try{await music.play();playing=true;musicBtn.textContent='Ⅱ'}catch(e){playing=false;musicBtn.textContent='♫'}}
-document.getElementById('openInvite').addEventListener('click',()=>{document.getElementById('invitation').scrollIntoView({behavior:'smooth'});playMusic()});
+// Pháo hoa cánh hoa nhẹ nhàng khi mở thiệp.
+function petalBurst(x,y){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const colors=['#e8b9b0','#f1cfc4','#d9a79c','#efd9b8','#d4b483','#f6e3d6','#c98f8a'];
+  const count=window.innerWidth<520?38:52, petals=[];
+  for(let i=0;i<count;i++){
+    const el=document.createElement('div'); el.className='petal';
+    const s=8+Math.random()*9;
+    el.style.width=s+'px'; el.style.height=(s*1.35)+'px';
+    el.style.background=colors[i%colors.length];
+    document.body.appendChild(el);
+    const ang=(-90+(Math.random()*150-75))*Math.PI/180, sp=7+Math.random()*9;
+    petals.push({el,x,y,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,r:Math.random()*360,vr:(Math.random()-.5)*12,sway:Math.random()*Math.PI*2,life:0,max:150+Math.random()*70});
+  }
+  (function frame(){
+    let alive=false;
+    for(const p of petals){
+      if(p.life>p.max){if(p.el.isConnected)p.el.remove();continue}
+      alive=true; p.life++;
+      p.vx*=.975; p.vy=p.vy*.975+.16; p.sway+=.07;
+      p.x+=p.vx+Math.sin(p.sway)*.7; p.y+=p.vy; p.r+=p.vr;
+      const fade=Math.min(1,(p.max-p.life)/45);
+      p.el.style.opacity=fade;
+      p.el.style.transform=`translate(${p.x}px,${p.y}px) rotate(${p.r}deg) rotateY(${Math.sin(p.sway)*60}deg)`;
+    }
+    if(alive) requestAnimationFrame(frame);
+  })();
+}
+const cover=document.getElementById('cover');
+document.getElementById('openInvite').addEventListener('click',e=>{
+  const b=e.currentTarget.getBoundingClientRect();
+  petalBurst(b.left+b.width/2,b.top+b.height/2);
+  playMusic();
+  setTimeout(()=>{
+    window.scrollTo(0,0);
+    document.body.classList.remove('locked');
+    document.body.classList.add('opening');
+    cover.classList.add('opened');
+    setTimeout(()=>cover.classList.add('gone'),1050);
+  },550);
+});
 musicBtn.addEventListener('click',()=>{if(playing){music.pause();playing=false;musicBtn.textContent='♫'}else playMusic()});
 const target=new Date('2026-12-20T09:00:00+07:00');
 function tick(){let d=Math.max(0,target-new Date()),vals=[Math.floor(d/86400000),Math.floor(d/3600000)%24,Math.floor(d/60000)%60,Math.floor(d/1000)%60];document.querySelectorAll('#countdown .timebox strong').forEach((e,i)=>e.textContent=String(vals[i]).padStart(2,'0'))}
