@@ -276,6 +276,11 @@ body.opening main{animation:mainIn 1.2s ease both}
 #openInvite:hover{background:#452a26;border-color:#452a26}
 @keyframes btnPulse{0%,100%{box-shadow:0 6px 18px #5635302e,0 0 0 0 #56353033}50%{box-shadow:0 6px 18px #5635302e,0 0 0 9px #56353000}}
 @media(max-width:520px){.cover .invited{font-size:13px;letter-spacing:.22em}#openInvite{padding:15px 34px}}
+/* PERSONALIZED GUEST NAME (?to=Tên khách) */
+.exact-print-card{container-type:inline-size}
+.guest-on-card{position:absolute;left:38.6%;width:37.6%;top:10.55%;transform:translateY(-100%);text-align:center;font:italic 600 4.6cqw/1.15 'Cormorant Garamond',Georgia,serif;color:#522b2e;white-space:nowrap;pointer-events:none}
+.cover-guest{font:italic 500 clamp(26px,6.4vw,34px)/1.2 'Cormorant Garamond',Georgia,serif;color:var(--wine);margin:-14px 0 24px;max-width:100%;overflow-wrap:anywhere}
+.guest-on-card:empty,.cover-guest:empty{display:none}
 @media(prefers-reduced-motion:reduce){.cover-card,.open-btn:after,#openInvite{animation:none}}
 
 </style>
@@ -289,6 +294,7 @@ body.opening main{animation:mainIn 1.2s ease both}
     <div class="cover-line"></div>
     <div class="cover-date">20 · 12 · 2026</div>
     <div class="invited">Trân trọng kính mời</div>
+    <div class="cover-guest" id="coverGuest"></div>
     <button class="open-btn" id="openInvite">MỞ THIỆP MỜI</button>
     <div class="scrollhint">A DAY TO REMEMBER</div>
   </div>
@@ -302,6 +308,7 @@ body.opening main{animation:mainIn 1.2s ease both}
     </article>
     <article class="invite-card exact-print-card" aria-label="Thiệp mời tiệc cưới">
       <img src="assets/invitation-page-2.png" alt="Thiệp mời tiệc cưới – bản gốc" loading="lazy">
+      <div class="guest-on-card" id="cardGuest"></div>
     </article>
   </div>
 </section>
@@ -382,6 +389,18 @@ body.opening main{animation:mainIn 1.2s ease both}
 <audio id="bgMusic" src="assets/until-i-found-you.mp3" preload="auto" loop></audio>
 <button class="music" id="musicBtn" aria-label="Bật hoặc tắt nhạc">♫</button>
 <script>
+// Tên khách mời riêng: thêm ?to=Tên+khách vào cuối link.
+(function(){
+  const raw=(new URLSearchParams(location.search).get('to')||'').replace(/\s+/g,' ').trim().slice(0,60);
+  if(!raw) return;
+  const cover=document.getElementById('coverGuest'), card=document.getElementById('cardGuest');
+  cover.textContent=raw; card.textContent=raw;
+  document.title=raw+' | Thiệp mời Tố Uyên & Phước Phạm';
+  function fit(){card.style.fontSize='';let size=parseFloat(getComputedStyle(card).fontSize);while(card.scrollWidth>card.clientWidth&&size>8){size-=0.5;card.style.fontSize=size+'px'}}
+  window.addEventListener('resize',fit);
+  document.getElementById('openInvite').addEventListener('click',()=>setTimeout(fit,700));
+  if(document.fonts) document.fonts.ready.then(fit);
+})();
 
 // Album ảnh tự động chạy vòng lặp: mỗi lần hiển thị một ảnh, chuyển cảnh nhẹ nhàng.
 const albumImages=[...document.querySelectorAll('#albumStage img')];
