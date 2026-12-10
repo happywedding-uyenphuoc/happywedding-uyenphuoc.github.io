@@ -336,6 +336,13 @@ body.opening .hero-photo img{animation:heroZoom 2.8s ease-out both}
 /* Tiêu đề mục dùng font 1FTV Blanchard, luôn nằm trên 1 dòng */
 h2.script-title{padding:0 6px;font:400 clamp(40px,10.5vw,62px)/1.3 '1FTV Blanchard','Cormorant Garamond',cursive;color:var(--wine);white-space:nowrap;margin:0 auto 10px;max-width:100%;letter-spacing:0}
 .ceremony-section h2.script-title{margin-bottom:6px}
+
+/* ĐỒNG BỘ BỀ RỘNG: mọi ảnh, thiệp và khung nội dung cùng một cột, thẳng mép từ trên xuống dưới */
+:root{--col:520px;--gutter:20px}
+main > section{padding-left:var(--gutter)!important;padding-right:var(--gutter)!important}
+.hero-photo figure,.photo-block figure,.invited-card,.invite-pages,.exact-print-pages,.couple-grid,.family-cols,
+#eventDetailsSG .event-shell,.album-carousel,.rsvp{width:100%;max-width:var(--col)!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
+@media(max-width:520px){:root{--gutter:14px}}
 </style>
 </head>
 <body class="locked">
