@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f7f3e9">
 <title>Tố Uyên & Phước Phạm | Wedding Invitation</title>
 <style>
-@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap");
 @font-face{font-family:'HY-Harony';src:url('assets/fonts/hy-harony.ttf') format('truetype');font-display:swap}
 @font-face{font-family:'BDScript-Bold';src:url('assets/fonts/bdscript-bold.ttf') format('truetype');font-display:swap}
 @font-face{font-family:'1FTV Blanchard';src:url('assets/fonts/blanchard.ttf') format('truetype');font-display:swap}
@@ -291,6 +291,47 @@ body.opening .hero-photo img{animation:heroZoom 2.8s ease-out both}
 @media(max-width:520px){.hero-photo{padding:24px 0 4px}}
 @media(prefers-reduced-motion:reduce){.cover-card,.open-btn:after,#openInvite,body.opening .hero-photo img{animation:none}}
 
+
+/* NEW STORY LAYOUT (12 mục) */
+.photo-block{padding:14px 0;background:var(--soft)}
+.photo-block figure,.hero-photo figure{margin:0 auto;max-width:520px;overflow:hidden;background:#e9e2d4;box-shadow:0 14px 40px #342b1b1f}
+.photo-block img{display:block;width:100%;height:auto}
+.invited-card{max-width:520px;margin:0 auto;background:var(--paper);border:1px solid #d7c7b4;outline:1px solid #eee5d8;outline-offset:-8px;padding:48px 24px 40px}
+.invited-card .eyebrow{font-size:12px;letter-spacing:.34em;color:var(--brown);margin-bottom:6px}
+.invited-script{font:italic 500 clamp(30px,7.5vw,42px)/1.1 'Cormorant Garamond',serif;color:var(--wine);margin:0 0 6px}
+.invited-mono{display:block;width:min(210px,56%);height:auto;margin:8px auto 4px}
+.invited-names{display:flex;flex-direction:column;align-items:center;gap:2px;font:400 clamp(56px,14vw,80px)/1 'HY-Harony',serif;color:#4a453d;margin-top:6px}
+.invited-names em{font:400 24px 'BDScript-Bold',cursive;color:var(--gold);font-style:normal;margin:4px 0}
+.invited-dates{font:600 12px 'Be Vietnam Pro',sans-serif;letter-spacing:.16em;color:var(--wine);margin:0}
+.family-cols{max-width:620px;margin:6px auto 0;display:grid;grid-template-columns:1fr 1px 1fr;gap:20px;align-items:start}
+.family-divider{background:var(--line);height:100%;min-height:120px}
+.family-col p{margin:0}
+.family-side{font:600 11px 'Be Vietnam Pro',sans-serif;letter-spacing:.28em;color:var(--gold);margin-bottom:12px!important}
+.family-parent{font:600 15px/1.6 'Be Vietnam Pro',sans-serif;text-transform:uppercase;letter-spacing:.03em;color:var(--wine)}
+.family-addr{font-size:12.5px;line-height:1.6;color:var(--muted);margin-top:10px!important}
+.couple-grid{max-width:640px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.person{margin:0;background:var(--paper);border:1px solid #e2d7c8;padding:8px 8px 18px}
+.person img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover}
+.person figcaption{display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:14px}
+.person-role{font:600 10.5px 'Be Vietnam Pro',sans-serif;letter-spacing:.28em;color:var(--gold)}
+.person-name{font:400 clamp(40px,10vw,58px)/1.05 'HY-Harony',serif;color:#4a453d}
+.person-full{font:500 11px 'Be Vietnam Pro',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.ceremony-section h2{color:var(--wine);margin-bottom:8px}
+.ceremony-sub{font:600 11.5px 'Be Vietnam Pro',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--brown);margin:0 0 22px}
+#eventDetailsSG .event-shell{margin-top:24px}
+.album-section h2{margin-bottom:22px}
+.album-stage{aspect-ratio:2/3!important}
+@media(max-width:520px){
+  .photo-block{padding:10px 0}
+  .invited-card{padding:38px 16px 32px}
+  .family-cols{gap:12px}
+  .family-parent{font-size:12.5px}
+  .family-addr{font-size:11.5px}
+  .couple-grid{gap:10px}
+  .person{padding:6px 6px 14px}
+  .person-full{font-size:9.5px;letter-spacing:.06em}
+  .ceremony-sub{font-size:10.5px;letter-spacing:.12em}
+}
 </style>
 </head>
 <body class="locked">
@@ -308,44 +349,110 @@ body.opening .hero-photo img{animation:heroZoom 2.8s ease-out both}
   </div>
 </section>
 <main id="invitation">
+<!-- 1. Ảnh mở đầu (A5) -->
 <section class="hero-photo" id="heroPhoto">
-  <figure><img src="assets/couple-hero.webp" alt="Ảnh cưới Tố Uyên và Phước Phạm" width="1200" height="1804"></figure>
+  <figure><img src="assets/photo-a5.webp" alt="Ảnh cưới Tố Uyên và Phước Phạm" width="1200" height="1804"></figure>
 </section>
 
-<section class="section reveal" id="printedInvitation">
-  <div class="invite-pages exact-print-pages">
-    <article class="invite-card exact-print-card" aria-label="Thiệp báo tin lễ vu quy">
-      <img src="assets/invitation-page-1.png" alt="Thiệp báo tin lễ vu quy – bản gốc" loading="lazy">
-    </article>
-    <article class="invite-card exact-print-card" aria-label="Thiệp mời tiệc cưới tại TP. Hồ Chí Minh">
-      <img src="assets/invitation-page-sg.png" alt="Thiệp mời tiệc cưới tại White Palace, TP. Hồ Chí Minh" loading="lazy">
-      <div class="guest-on-card"></div>
-    </article>
+<!-- 2. You're invited to the wedding of UP -->
+<section class="section reveal invited-slide">
+  <div class="invited-card">
+    <p class="eyebrow">You're invited to</p>
+    <p class="invited-script">the wedding of</p>
+    <img class="invited-mono" src="assets/monogram-up.png" alt="Monogram U P">
+    <div class="invited-names"><span>Tố Uyên</span><em>&amp;</em><span>Phước Phạm</span></div>
+    <div class="rule"></div>
+    <p class="invited-dates">20.12.2026 &nbsp;·&nbsp; 27.12.2026 &nbsp;·&nbsp; 09.01.2027</p>
   </div>
 </section>
 
-<section class="section event-page reveal" id="eventCalendar">
-  <div class="event-shell">
-    <p class="eyebrow">A day to remember</p>
-    <div class="event-calendar" aria-label="Lịch tháng 12 năm 2026">
-      <div class="event-calendar-head">Tháng 12 / 2026</div>
-      <div class="event-week"><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span></div>
-      <div class="event-days">
-        <span class="blank">0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span>
-        <span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span>
-        <span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span class="wedding-day">20</span>
-        <span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span class="wedding-day">27</span>
-        <span>28</span><span>29</span><span>30</span><span>31</span><span class="blank">0</span><span class="blank">0</span><span class="blank">0</span>
-      </div>
+<!-- 3. Ảnh A9 -->
+<section class="photo-block reveal">
+  <figure><img src="assets/photo-a9.webp" alt="Ảnh cưới Tố Uyên và Phước Phạm trong studio" width="1200" height="1804" loading="lazy"></figure>
+</section>
+
+<!-- 4. Thông tin nhà trai & nhà gái -->
+<section class="section reveal family-section">
+  <p class="eyebrow">Two families, one love</p>
+  <h2>Nhà trai &amp; Nhà gái</h2>
+  <div class="family-cols">
+    <div class="family-col">
+      <p class="family-side">NHÀ TRAI</p>
+      <p class="family-parent">Ông Phạm Văn Lâm</p>
+      <p class="family-parent">Bà Huỳnh Thị Rợt</p>
+      <p class="family-addr">Ấp Rừng Dầu, xã Hậu Nghĩa, tỉnh Tây Ninh</p>
+    </div>
+    <div class="family-divider" aria-hidden="true"></div>
+    <div class="family-col">
+      <p class="family-side">NHÀ GÁI</p>
+      <p class="family-parent">Ông Trương Văn Toàn</p>
+      <p class="family-parent">Bà Nguyễn Thị Thanh Huyền</p>
+      <p class="family-addr">Tdp Vân Sơn, phường An Nhơn, tỉnh Gia Lai</p>
     </div>
   </div>
 </section>
 
-<section class="section event-page reveal" id="eventDetailsSG">
+<!-- 5. Chú rể & Cô dâu -->
+<section class="section reveal couple-section">
+  <p class="eyebrow">The groom &amp; the bride</p>
+  <div class="couple-grid">
+    <figure class="person">
+      <img src="assets/groom.webp" alt="Chú rể Phước Phạm" width="1200" height="1804" loading="lazy">
+      <figcaption><span class="person-role">CHÚ RỂ</span><span class="person-name">Phước Phạm</span><span class="person-full">Phạm Huỳnh Phước</span></figcaption>
+    </figure>
+    <figure class="person">
+      <img src="assets/bride.webp" alt="Cô dâu Tố Uyên" width="1200" height="1804" loading="lazy">
+      <figcaption><span class="person-role">CÔ DÂU</span><span class="person-name">Tố Uyên</span><span class="person-full">Trương Thị Tố Uyên</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 6. Lễ Vu Quy (20/12) -->
+<section class="section reveal ceremony-section" id="leVuQuy">
+  <p class="eyebrow">20 · 12 · 2026</p>
+  <h2>Lễ Vu Quy</h2>
+  <p class="ceremony-sub">9:00 Chủ nhật · Tại tư gia nữ</p>
+  <div class="invite-pages exact-print-pages">
+    <article class="invite-card exact-print-card" aria-label="Thiệp báo tin lễ vu quy">
+      <img src="assets/invitation-page-1.png" alt="Thiệp báo tin lễ vu quy ngày 20/12/2026" loading="lazy">
+    </article>
+  </div>
+</section>
+
+<!-- 7. Ảnh A14 -->
+<section class="photo-block reveal">
+  <figure><img src="assets/photo-a14.webp" alt="Cô dâu Tố Uyên bên chú rể" width="1200" height="1804" loading="lazy"></figure>
+</section>
+
+<!-- 8. Lễ Thành Hôn (27/12) -->
+<section class="section reveal ceremony-section" id="leThanhHon">
+  <p class="eyebrow">27 · 12 · 2026</p>
+  <h2>Lễ Thành Hôn</h2>
+  <p class="ceremony-sub">9:00 Chủ nhật · Tại tư gia nam</p>
+  <div class="invite-pages exact-print-pages">
+    <article class="invite-card exact-print-card" aria-label="Thiệp báo tin lễ tân hôn">
+      <img src="assets/invitation-page-tanhon.png" alt="Thiệp báo tin lễ tân hôn ngày 27/12/2026" loading="lazy">
+    </article>
+  </div>
+</section>
+
+<!-- 9. Ảnh A4 -->
+<section class="photo-block reveal">
+  <figure><img src="assets/photo-a4.webp" alt="Tố Uyên và Phước Phạm bên đài phun nước" width="1200" height="1804" loading="lazy"></figure>
+</section>
+
+<!-- 10. Tiệc Báo Hỷ (09/01/2027) -->
+<section class="section event-page reveal ceremony-section" id="eventDetailsSG">
+  <p class="eyebrow">09 · 01 · 2027</p>
+  <h2>Tiệc Báo Hỷ</h2>
+  <p class="ceremony-sub">18:00 Thứ Bảy · White Palace, TP. Hồ Chí Minh</p>
+  <div class="invite-pages exact-print-pages">
+    <article class="invite-card exact-print-card" aria-label="Thiệp mời tiệc báo hỷ tại TP. Hồ Chí Minh">
+      <img src="assets/invitation-page-sg.png" alt="Thiệp mời tiệc báo hỷ tại White Palace, TP. Hồ Chí Minh" loading="lazy">
+      <div class="guest-on-card"></div>
+    </article>
+  </div>
   <div class="event-shell">
-    <p class="eyebrow">A day to remember</p>
-    <h2 class="event-title">Ngày vui của chúng mình</h2>
-    <p class="event-place-tag">TIỆC CƯỚI TẠI TP. HỒ CHÍ MINH</p>
     <p class="event-time">18:00</p>
     <div class="event-date-line"><span class="weekday">THỨ BẢY</span><span class="sep"></span><span class="day">09</span><span class="sep"></span><span class="month">THÁNG 01</span></div>
     <div class="event-year">2027</div>
@@ -371,28 +478,38 @@ body.opening .hero-photo img{animation:heroZoom 2.8s ease-out both}
   </div>
 </section>
 
+<!-- 11. Album -->
 <section class="section reveal album-section">
+  <p class="eyebrow">Our moments</p>
+  <h2>We keep this love in photograph</h2>
   <div class="album-carousel" aria-label="Album ảnh cưới tự động trình chiếu">
     <div class="album-stage" id="albumStage">
-      <img class="active" src="assets/wedding-01.webp" alt="Ảnh cưới Tố Uyên và Phước Phạm 1" loading="eager">
-      <img src="assets/wedding-02.webp" alt="Ảnh cưới Tố Uyên và Phước Phạm 2" loading="lazy">
-      <img src="assets/wedding-03.webp" alt="Ảnh cưới Tố Uyên và Phước Phạm 3" loading="lazy">
-      <img src="assets/wedding-04.webp" alt="Ảnh cưới Tố Uyên và Phước Phạm 4" loading="lazy">
-      <img src="assets/wedding-05.webp" alt="Ảnh cưới Tố Uyên và Phước Phạm 5" loading="lazy">
-      <img src="assets/wedding-06.webp" alt="Ảnh cưới Tố Uyên và Phước Phạm 6" loading="lazy">
-      <img src="assets/wedding-07.webp" alt="Ảnh cưới Tố Uyên và Phước Phạm 7" loading="lazy">
+      <img class="active" src="assets/album-01.webp" alt="Ảnh cưới Tố Uyên và Phước Phạm 1" loading="eager">
+      <img src="assets/album-02.webp" alt="Ảnh cưới Tố Uyên và Phước Phạm 2" loading="lazy">
+      <img src="assets/album-03.webp" alt="Ảnh cưới Tố Uyên và Phước Phạm 3" loading="lazy">
+      <img src="assets/album-04.webp" alt="Ảnh cưới Tố Uyên và Phước Phạm 4" loading="lazy">
+      <img src="assets/album-05.webp" alt="Ảnh cưới Tố Uyên và Phước Phạm 5" loading="lazy">
+      <img src="assets/album-06.webp" alt="Ảnh cưới Tố Uyên và Phước Phạm 6" loading="lazy">
+      <img src="assets/album-07.webp" alt="Ảnh cưới Tố Uyên và Phước Phạm 7" loading="lazy">
+      <img src="assets/album-08.webp" alt="Ảnh cưới Tố Uyên và Phước Phạm 8" loading="lazy">
+      <img src="assets/album-09.webp" alt="Ảnh cưới Tố Uyên và Phước Phạm 9" loading="lazy">
+      <img src="assets/album-10.webp" alt="Ảnh cưới Tố Uyên và Phước Phạm 10" loading="lazy">
+      <img src="assets/album-11.webp" alt="Ảnh cưới Tố Uyên và Phước Phạm 11" loading="lazy">
+      <img src="assets/album-12.webp" alt="Ảnh cưới Tố Uyên và Phước Phạm 12" loading="lazy">
+      <img src="assets/album-13.webp" alt="Ảnh cưới Tố Uyên và Phước Phạm 13" loading="lazy">
     </div>
     <div class="album-controls">
       <button class="album-arrow" id="albumPrev" type="button" aria-label="Ảnh trước">‹</button>
       <div class="album-dots" id="albumDots" aria-label="Chọn ảnh"></div>
       <button class="album-arrow" id="albumNext" type="button" aria-label="Ảnh tiếp theo">›</button>
-      <span class="album-counter" id="albumCounter">01 / 07</span>
+      <span class="album-counter" id="albumCounter">01 / 13</span>
     </div>
-    <p class="album-caption">Những khoảnh khắc đẹp của chúng mình</p>
   </div>
 </section>
+
+<!-- 12. Gửi lời chúc & xác nhận tham dự -->
 <section class="section soft reveal">
-  <p class="eyebrow">Your presence is our happiness</p><h2>Xác nhận tham dự</h2>
+  <p class="eyebrow">Your presence is our happiness</p><h2>Gửi lời chúc &amp; Xác nhận tham dự</h2>
   <p class="intro" style="color:#8a7770">Sự hiện diện của bạn là niềm vinh dự và niềm vui của gia đình chúng mình.</p>
   <form class="rsvp" id="rsvpForm">
     <label for="guest">HỌ VÀ TÊN</label><input id="guest" required placeholder="Tên của bạn">

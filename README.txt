@@ -1,8 +1,20 @@
 THIEP CUOI TO UYEN & PHUOC PHAM - BAN HOAN CHINH
+Link: https://happywedding-uyenphuoc.github.io/
 
 Mo index.html de xem thiep. Giu nguyen thu muc assets khi dua len hosting/GitHub Pages.
 
-- Trang bia rieng; bam "Mo thiep moi" de mo thiep, nhac tu chay, hieu ung canh hoa.
-- Anh cuoi dau trang (assets/couple-hero.webp), sau do la 2 to thiep: bao tin va to moi Sai Gon; lich thang 12/2026 (tim ngay 20, 27).
-- Tiec Sai Gon: 18:00 Thu Bay 09/01/2027 - White Palace, Sanh Nora 3, Tang 2, 59 Vo Van Kiet, P. An Lac, TP. Ho Chi Minh.
-- Ten khach moi: them ?to=Ten+khach vao cuoi link, hoac dung tao-link.html de tao link hang loat (font 1FTV Blanchard).
+Trang bia rieng; bam "Mo thiep moi" de mo thiep, nhac tu chay, hieu ung canh hoa. Thu tu noi dung:
+ 1. Anh A5 (assets/photo-a5.webp)
+ 2. You're invited to the wedding of UP
+ 3. Anh A9
+ 4. Thong tin nha trai & nha gai
+ 5. Chu re Phuoc Pham & Co dau To Uyen (groom.webp, bride.webp)
+ 6. Le Vu Quy 20/12/2026 (invitation-page-1.png)
+ 7. Anh A14
+ 8. Le Thanh Hon 27/12/2026 (invitation-page-tanhon.png)
+ 9. Anh A4
+10. Tiec Bao Hy 09/01/2027 - White Palace (invitation-page-sg.png, co ten khach) + gio, dem nguoc, ban do
+11. Album "We keep this love in photograph" (album-01 -> album-13: A1-A12, them A7(1))
+12. Gui loi chuc & xac nhan tham du
+
+Ten khach moi: them ?to=Ten+khach vao cuoi link, hoac dung tao-link.html (font 1FTV Blanchard).
