@@ -4,7 +4,7 @@ Link: https://happywedding-uyenphuoc.github.io/
 Mo index.html de xem thiep. Giu nguyen thu muc assets khi dua len hosting/GitHub Pages.
 
 Trang bia rieng; bam "Mo thiep moi" de mo thiep, nhac tu chay, hieu ung canh hoa. Thu tu noi dung:
- 1. Anh A5 (assets/photo-a5.webp)
+ 1. Anh mo dau (assets/photo-hero.webp)
  2. You're invited to the wedding of UP
  3. Anh A9
  4. Thong tin nha trai & nha gai
@@ -14,7 +14,7 @@ Trang bia rieng; bam "Mo thiep moi" de mo thiep, nhac tu chay, hieu ung canh hoa
  8. Le Tan Hon 27/12/2026 (invitation-page-tanhon.png)
  9. Anh A4
 10. Tiec Bao Hy 09/01/2027 - White Palace (invitation-page-sg.png, co ten khach) + gio, dem nguoc, ban do
-11. Album anh cuoi tu dong chay (album-01 -> album-17: A1-A16, them A5(1) sau A5)
+11. Album anh cuoi tu dong chay (album-01 -> album-16: A1-A9 kem A5(1), A11-A16)
 12. Gui loi chuc & xac nhan tham du
 
 Ten khach moi: them ?to=Ten+khach vao cuoi link, hoac dung tao-link.html (font 1FTV Blanchard).
