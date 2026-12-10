@@ -332,6 +332,10 @@ body.opening .hero-photo img{animation:heroZoom 2.8s ease-out both}
   .person-full{font-size:9.5px;letter-spacing:.06em}
   .ceremony-sub{font-size:10.5px;letter-spacing:.12em}
 }
+
+/* Tiêu đề mục dùng font 1FTV Blanchard, luôn nằm trên 1 dòng */
+h2.script-title{padding:0 6px;font:400 clamp(40px,10.5vw,62px)/1.3 '1FTV Blanchard','Cormorant Garamond',cursive;color:var(--wine);white-space:nowrap;margin:0 auto 10px;max-width:100%;letter-spacing:0}
+.ceremony-section h2.script-title{margin-bottom:6px}
 </style>
 </head>
 <body class="locked">
@@ -358,7 +362,7 @@ body.opening .hero-photo img{animation:heroZoom 2.8s ease-out both}
 <section class="section reveal invited-slide">
   <div class="invited-card">
     <p class="eyebrow">You're invited to</p>
-    <p class="invited-script">the wedding of</p>
+    <p class="invited-script">The Wedding Of</p>
     <img class="invited-mono" src="assets/monogram-up.png" alt="Monogram U P">
     <div class="invited-names"><span>Tố Uyên</span><em>&amp;</em><span>Phước Phạm</span></div>
     <div class="rule"></div>
@@ -374,7 +378,7 @@ body.opening .hero-photo img{animation:heroZoom 2.8s ease-out both}
 <!-- 4. Thông tin nhà trai & nhà gái -->
 <section class="section reveal family-section">
   <p class="eyebrow">Two families, one love</p>
-  <h2>Nhà trai &amp; Nhà gái</h2>
+  <h2 class="script-title">Nhà Trai &amp; Nhà Gái</h2>
   <div class="family-cols">
     <div class="family-col">
       <p class="family-side">NHÀ TRAI</p>
@@ -410,7 +414,7 @@ body.opening .hero-photo img{animation:heroZoom 2.8s ease-out both}
 <!-- 6. Lễ Vu Quy (20/12) -->
 <section class="section reveal ceremony-section" id="leVuQuy">
   <p class="eyebrow">20 · 12 · 2026</p>
-  <h2>Lễ Vu Quy</h2>
+  <h2 class="script-title">Lễ Vu Quy</h2>
   <p class="ceremony-sub">9:00 Chủ nhật · Tại tư gia nữ</p>
   <div class="invite-pages exact-print-pages">
     <article class="invite-card exact-print-card" aria-label="Thiệp báo tin lễ vu quy">
@@ -427,7 +431,7 @@ body.opening .hero-photo img{animation:heroZoom 2.8s ease-out both}
 <!-- 8. Lễ Thành Hôn (27/12) -->
 <section class="section reveal ceremony-section" id="leThanhHon">
   <p class="eyebrow">27 · 12 · 2026</p>
-  <h2>Lễ Thành Hôn</h2>
+  <h2 class="script-title">Lễ Thành Hôn</h2>
   <p class="ceremony-sub">9:00 Chủ nhật · Tại tư gia nam</p>
   <div class="invite-pages exact-print-pages">
     <article class="invite-card exact-print-card" aria-label="Thiệp báo tin lễ tân hôn">
@@ -444,7 +448,7 @@ body.opening .hero-photo img{animation:heroZoom 2.8s ease-out both}
 <!-- 10. Tiệc Báo Hỷ (09/01/2027) -->
 <section class="section event-page reveal ceremony-section" id="eventDetailsSG">
   <p class="eyebrow">09 · 01 · 2027</p>
-  <h2>Tiệc Báo Hỷ</h2>
+  <h2 class="script-title">Tiệc Báo Hỷ</h2>
   <p class="ceremony-sub">18:00 Thứ Bảy · White Palace, TP. Hồ Chí Minh</p>
   <div class="invite-pages exact-print-pages">
     <article class="invite-card exact-print-card" aria-label="Thiệp mời tiệc báo hỷ tại TP. Hồ Chí Minh">
@@ -480,8 +484,6 @@ body.opening .hero-photo img{animation:heroZoom 2.8s ease-out both}
 
 <!-- 11. Album -->
 <section class="section reveal album-section">
-  <p class="eyebrow">Our moments</p>
-  <h2>We keep this love in photograph</h2>
   <div class="album-carousel" aria-label="Album ảnh cưới tự động trình chiếu">
     <div class="album-stage" id="albumStage">
       <img class="active" src="assets/album-01.webp" alt="Ảnh cưới Tố Uyên và Phước Phạm 1" loading="eager">
@@ -509,7 +511,7 @@ body.opening .hero-photo img{animation:heroZoom 2.8s ease-out both}
 
 <!-- 12. Gửi lời chúc & xác nhận tham dự -->
 <section class="section soft reveal">
-  <p class="eyebrow">Your presence is our happiness</p><h2>Gửi lời chúc &amp; Xác nhận tham dự</h2>
+  <p class="eyebrow">Your presence is our happiness</p><h2 class="script-title">Gửi lời chúc &amp; Xác nhận tham dự</h2>
   <p class="intro" style="color:#8a7770">Sự hiện diện của bạn là niềm vinh dự và niềm vui của gia đình chúng mình.</p>
   <form class="rsvp" id="rsvpForm">
     <label for="guest">HỌ VÀ TÊN</label><input id="guest" required placeholder="Tên của bạn">
@@ -524,6 +526,19 @@ body.opening .hero-photo img{animation:heroZoom 2.8s ease-out both}
 <audio id="bgMusic" src="assets/until-i-found-you.mp3" preload="auto" loop></audio>
 <button class="music" id="musicBtn" aria-label="Bật hoặc tắt nhạc">♫</button>
 <script>
+// Thu nhỏ tiêu đề nếu dài hơn khung để luôn nằm trên một dòng.
+function fitScriptTitles(){
+  document.querySelectorAll('h2.script-title').forEach(h=>{
+    h.style.fontSize='';
+    const cs=getComputedStyle(h.parentElement); const box=h.parentElement.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-16; if(box<=0) return;
+    let size=parseFloat(getComputedStyle(h).fontSize);
+    const r=document.createRange(); r.selectNodeContents(h); const tw=()=>r.getBoundingClientRect().width;
+    while(tw()>box&&size>14){size-=1;h.style.fontSize=size+'px'}
+  });
+}
+window.addEventListener('resize',fitScriptTitles);
+if(document.fonts) document.fonts.ready.then(fitScriptTitles);
+document.getElementById('openInvite').addEventListener('click',()=>{setTimeout(fitScriptTitles,600);setTimeout(fitScriptTitles,1600)});
 // Tên khách mời riêng: thêm ?to=Tên+khách vào cuối link.
 (function(){
   const raw=(new URLSearchParams(location.search).get('to')||'').replace(/\s+/g,' ').trim().slice(0,60);
