@@ -363,6 +363,22 @@ main > section{padding-left:var(--gutter)!important;padding-right:var(--gutter)!
 /* Ba ngày cưới luôn nằm trên một dòng */
 .invited-dates{white-space:nowrap}
 @media(max-width:520px){.invited-dates{font-size:clamp(9.5px,2.9vw,12px);letter-spacing:.08em}}
+
+/* LỜI CHÚC CỦA KHÁCH */
+.hp-field{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important}
+.wishes{width:100%;max-width:var(--col);margin:34px auto 0;text-align:left}
+.wishes-title{text-align:center;margin-bottom:6px}
+.wishes-count{text-align:center;font:500 12.5px 'Be Vietnam Pro',sans-serif;color:var(--muted);margin:0 0 18px}
+.wish-list{display:grid;gap:12px}
+.wish-card{background:var(--paper);border:1px solid #d7c7b4;border-radius:12px;padding:16px 18px;box-shadow:0 4px 16px #342b1b0d}
+.wish-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.wish-name{font:600 14.5px 'Be Vietnam Pro',sans-serif;color:var(--wine);overflow-wrap:anywhere}
+.wish-time{font:400 11.5px 'Be Vietnam Pro',sans-serif;color:var(--muted);white-space:nowrap;margin-left:auto}
+.wish-msg{margin:0;font:400 14px/1.65 'Be Vietnam Pro',sans-serif;color:var(--ink);white-space:pre-line;overflow-wrap:anywhere;text-wrap:pretty}
+.wish-more{display:block;margin:18px auto 0;background:#fff;border:1px solid var(--wine);color:var(--wine);padding:11px 22px;font:600 11px 'Be Vietnam Pro',sans-serif;letter-spacing:.16em;cursor:pointer}
+#wishSubmit:disabled{opacity:.6;cursor:wait}
+.wish-more[hidden]{display:none}
+@media(max-width:520px){.wish-card{padding:14px 15px}.wish-name{font-size:14px}.wish-msg{font-size:13.5px}}
 </style>
 </head>
 <body class="locked">
@@ -545,12 +561,19 @@ main > section{padding-left:var(--gutter)!important;padding-right:var(--gutter)!
   <p class="eyebrow">Your presence is our&nbsp;happiness</p><h2 class="script-title">Gửi lời chúc &amp; Xác nhận tham dự</h2>
   <p class="intro" style="color:#8a7770">Trong khoảnh khắc thiêng liêng khi Uyên và Phước chính thức trở thành gia đình, sự hiện diện của bạn sẽ là một lời chúc phúc quý giá, làm cho <span class="nowrap">ngày hạnh phúc ấy thêm trọn vẹn!</span></p>
   <form class="rsvp" id="rsvpForm">
-    <label for="guest">HỌ VÀ TÊN</label><input id="guest" required placeholder="Tên của bạn">
+    <label for="guest">HỌ VÀ TÊN</label><input id="guest" required maxlength="80" placeholder="Tên của bạn">
     <label for="attendance">BẠN SẼ THAM DỰ?</label><select id="attendance" style="width:100%;padding:13px;background:#fffdf8;color:#563c36;border:1px solid #d8c9b7"><option value="Sẽ tham dự">Mình sẽ đến chung vui</option><option value="Rất tiếc, không thể tham dự">Rất tiếc, mình không thể tham dự</option></select>
-    <label for="message">LỜI CHÚC GỬI ĐẾN CÔ DÂU & CHÚ RỂ</label><textarea id="message" placeholder="Gửi đôi lời yêu thương..."></textarea>
-    <button class="open-btn" type="submit">GỬI LỜI CHÚC</button>
-    <div class="note" id="formNote">Bản xem trước: thông tin sẽ được lưu trên trình duyệt thiết bị này.</div>
+    <label for="message">LỜI CHÚC GỬI ĐẾN CÔ DÂU & CHÚ RỂ</label><textarea id="message" maxlength="1000" placeholder="Gửi đôi lời yêu thương..."></textarea>
+    <input type="text" name="website" id="hpWebsite" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp-field">
+    <button class="open-btn" type="submit" id="wishSubmit">GỬI LỜI CHÚC</button>
+    <div class="note" id="formNote">Lời chúc của bạn sẽ hiện ngay bên dưới.</div>
   </form>
+  <div class="wishes" id="wishes" aria-live="polite">
+    <p class="eyebrow wishes-title">Lời chúc yêu thương</p>
+    <p class="wishes-count" id="wishesCount"></p>
+    <div class="wish-list" id="wishList"></div>
+    <button class="wish-more" id="wishMore" type="button" hidden>XEM THÊM LỜI CHÚC</button>
+  </div>
 </section>
 </main>
 <footer class="footer"><p class="eyebrow">Together is a beautiful place&nbsp;to&nbsp;be</p><strong>Tố Uyên & Phước Phạm</strong><p>20 · 12 · 2026</p><small>CẢM ƠN BẠN ĐÃ ĐẾN CHUNG VUI</small></footer>
@@ -682,7 +705,53 @@ document.querySelectorAll('.map-toggle').forEach(mapButton=>{const mapPanel=docu
 
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(e=>observer.observe(e));
-document.getElementById('rsvpForm').addEventListener('submit',e=>{e.preventDefault();const entry={name:guest.value,attendance:attendance.value,message:message.value,time:new Date().toISOString()};const list=JSON.parse(localStorage.getItem('wedding-rsvp-preview')||'[]');list.push(entry);localStorage.setItem('wedding-rsvp-preview',JSON.stringify(list));document.getElementById('formNote').textContent='Cảm ơn bạn! Phản hồi đã được lưu trên thiết bị này.';e.target.reset()});
+// LỜI CHÚC: gửi về Google Sheets (Apps Script) và hiện danh sách lời chúc ở cuối thiệp.
+const WISH_API='https://script.google.com/macros/s/AKfycbzuJbdOkRhK3686lPjHaCa9QPo0pKSXyABJasE4cagfrnANHwSI207SbmODQoHcMfoE1Q/exec';
+const wishList=document.getElementById('wishList'),wishMore=document.getElementById('wishMore'),wishesCount=document.getElementById('wishesCount'),formNote=document.getElementById('formNote'),wishSubmit=document.getElementById('wishSubmit');
+let allWishes=[],wishShown=10;
+function wishTime(t){const d=new Date(t);if(isNaN(d))return '';const p=n=>String(n).padStart(2,'0');return d.getHours()+':'+p(d.getMinutes())+':'+p(d.getSeconds())+' '+d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()}
+function renderWishes(){
+  const list=allWishes.filter(w=>w&&w.name&&w.message);
+  wishList.innerHTML='';
+  list.slice(0,wishShown).forEach(w=>{
+    const card=document.createElement('article');card.className='wish-card';
+    const head=document.createElement('div');head.className='wish-head';
+    const nm=document.createElement('strong');nm.className='wish-name';nm.textContent=w.name;
+    const tm=document.createElement('span');tm.className='wish-time';tm.textContent=wishTime(w.time);
+    head.append(nm,tm);
+    const msg=document.createElement('p');msg.className='wish-msg';msg.textContent=w.message;
+    card.append(head,msg);wishList.appendChild(card);
+  });
+  wishesCount.textContent=list.length?list.length+' lời chúc gửi đến Uyên & Phước':'Hãy là người đầu tiên gửi lời chúc đến Uyên & Phước';
+  wishMore.hidden=list.length<=wishShown;
+}
+async function loadWishes(){
+  try{const r=await fetch(WISH_API+'?t='+Date.now());const j=await r.json();if(j&&j.ok){allWishes=j.wishes||[];renderWishes()}}catch(err){}
+}
+wishMore.addEventListener('click',()=>{wishShown+=10;renderWishes()});
+document.getElementById('rsvpForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const $=id=>document.getElementById(id);
+  const data={name:$('guest').value.trim(),attend:$('attendance').value,message:$('message').value.trim(),website:$('hpWebsite').value};
+  if(!data.name){formNote.textContent='Bạn vui lòng nhập họ và tên nhé.';return}
+  wishSubmit.disabled=true;wishSubmit.textContent='ĐANG GỬI...';formNote.textContent='';
+  try{
+    const r=await fetch(WISH_API,{method:'POST',body:JSON.stringify(data)});
+    const j=await r.json();
+    if(!j.ok) throw new Error(j.error||'Không gửi được');
+    if(data.message) allWishes.unshift({name:data.name,attend:data.attend,message:data.message,time:Date.now()});
+    renderWishes();
+    formNote.textContent='Cảm ơn bạn! Lời chúc đã được gửi đến cô dâu & chú rể.';
+    e.target.reset();
+    if(data.message) document.getElementById('wishes').scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(err){
+    formNote.textContent='Chưa gửi được lời chúc, bạn vui lòng thử lại sau ít phút nhé.';
+  }finally{
+    wishSubmit.disabled=false;wishSubmit.textContent='GỬI LỜI CHÚC';
+  }
+});
+loadWishes();
+setInterval(()=>{if(!document.hidden)loadWishes()},60000);
 
 // TỰ ĐỘNG LƯỚT THIỆP sau khi bấm "Mở thiệp mời".
 // Lướt chậm từ trên xuống; khách chạm/cuộn thì tạm dừng, 4 giây sau tự chạy tiếp; tới cuối trang thì dừng.
