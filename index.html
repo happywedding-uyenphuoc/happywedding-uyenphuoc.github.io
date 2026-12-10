@@ -674,22 +674,30 @@ document.getElementById('rsvpForm').addEventListener('submit',e=>{e.preventDefau
   let enabled=false, userOff=false, running=false, pos=0, last=0, lastTouch=0, raf=0;
   function atEnd(){return Math.ceil(window.scrollY+window.innerHeight)>=document.documentElement.scrollHeight-2}
   function setBtn(){btn.classList.toggle('on',enabled&&!userOff);btn.setAttribute('aria-pressed',String(enabled&&!userOff));btn.textContent=(enabled&&!userOff)?'⇣':'⇣'}
+  let lastFrame=0, watchdog=0;
+  function advance(t){
+    if(!last){last=t;pos=window.scrollY}
+    const dt=Math.min(120,t-last); last=t; lastFrame=t;
+    const busy=Date.now()-lastTouch<RESUME_AFTER || document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+    if(busy){pos=window.scrollY;return}
+    if(Math.abs(window.scrollY-pos)>3) pos=window.scrollY;
+    pos+=SPEED*dt/1000;
+    window.scrollTo({top:pos,behavior:'instant'});
+    if(atEnd()){stop();enabled=false;setBtn()}
+  }
   function step(t){
     if(!running) return;
-    if(!last){last=t;pos=window.scrollY}
-    const dt=Math.min(64,t-last); last=t;
-    const busy=Date.now()-lastTouch<RESUME_AFTER || document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
-    if(busy){pos=window.scrollY}
-    else{
-      if(Math.abs(window.scrollY-pos)>3) pos=window.scrollY;
-      pos+=SPEED*dt/1000;
-      window.scrollTo({top:pos,behavior:'instant'});
-      if(atEnd()){stop();enabled=false;setBtn();return}
-    }
-    raf=requestAnimationFrame(step);
+    advance(t);
+    if(running) raf=requestAnimationFrame(step);
   }
-  function start(){if(running||userOff) return;running=true;last=0;raf=requestAnimationFrame(step);setBtn()}
-  function stop(){running=false;cancelAnimationFrame(raf)}
+  function start(){
+    if(running||userOff) return;
+    running=true;last=0;raf=requestAnimationFrame(step);setBtn();
+    // Dự phòng cho trình duyệt trong ứng dụng (Zalo, Messenger...) không chạy requestAnimationFrame
+    clearInterval(watchdog);
+    watchdog=setInterval(()=>{const now=performance.now(); if(running&&now-lastFrame>150) advance(now)},40);
+  }
+  function stop(){running=false;cancelAnimationFrame(raf);clearInterval(watchdog)}
   ['wheel','touchstart','touchmove','keydown','mousedown'].forEach(ev=>window.addEventListener(ev,e=>{
     if(e.target===btn) return; lastTouch=Date.now();
   },{passive:true}));
