@@ -379,6 +379,14 @@ main > section{padding-left:var(--gutter)!important;padding-right:var(--gutter)!
 #wishSubmit:disabled{opacity:.6;cursor:wait}
 .wish-more[hidden]{display:none}
 @media(max-width:520px){.wish-card{padding:14px 15px}.wish-name{font-size:14px}.wish-msg{font-size:13.5px}}
+
+/* Điện thoại: nhà trai & nhà gái xếp trên dưới để tên không bị gãy dòng */
+@media(max-width:520px){
+  .family-cols{grid-template-columns:1fr;gap:18px}
+  .family-divider{width:60px;height:1px;min-height:0;margin:0 auto}
+  .family-parent{font-size:14px;white-space:nowrap}
+  .family-addr{font-size:12.5px}
+}
 </style>
 </head>
 <body class="locked">

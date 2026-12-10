@@ -18,3 +18,7 @@ Trang bia rieng; bam "Mo thiep moi" de mo thiep, nhac tu chay, hieu ung canh hoa
 12. Gui loi chuc & xac nhan tham du
 
 Ten khach moi: them ?to=Ten+khach vao cuoi link, hoac dung tao-link.html (font 1FTV Blanchard).
+
+LOI CHUC CUA KHACH
+- Khach gui loi chuc o phan "Gui loi chuc & Xac nhan tham du"; loi chuc duoc luu vao bang Google Sheets cua co dau chu re.
+- Danh sach loi chuc hien o cuoi thiep (moi nhat o tren). Muon an 1 loi chuc: go x vao cot "An" cua dong do trong bang.
