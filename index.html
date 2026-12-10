@@ -354,6 +354,9 @@ main > section{padding-left:var(--gutter)!important;padding-right:var(--gutter)!
 .album-dots{gap:6px;flex-wrap:nowrap;min-width:0}
 .album-counter{white-space:nowrap}
 @media(max-width:520px){.album-controls{gap:8px}.album-dots{gap:4px}.album-dot{width:5px;height:5px}.album-dot.active{width:16px}.album-arrow{width:34px;height:34px;flex:0 0 34px}}
+
+/* Không để chữ lẻ rớt dòng: chia đều các dòng của đoạn văn */
+.intro,.section p,.ceremony-sub,.family-addr{text-wrap:balance}
 </style>
 </head>
 <body class="locked">
@@ -534,7 +537,7 @@ main > section{padding-left:var(--gutter)!important;padding-right:var(--gutter)!
 <!-- 12. Gửi lời chúc & xác nhận tham dự -->
 <section class="section soft reveal">
   <p class="eyebrow">Your presence is our happiness</p><h2 class="script-title">Gửi lời chúc &amp; Xác nhận tham dự</h2>
-  <p class="intro" style="color:#8a7770">Trong khoảnh khắc thiêng liêng khi Uyên và Phước chính thức trở thành gia đình, sự hiện diện của bạn sẽ là một lời chúc phúc quý giá, làm cho ngày hạnh phúc ấy thêm trọn vẹn!</p>
+  <p class="intro" style="color:#8a7770">Trong khoảnh khắc thiêng liêng khi Uyên và Phước chính thức trở thành gia đình, sự hiện diện của bạn sẽ là một lời chúc phúc quý giá, làm cho ngày hạnh phúc ấy thêm&nbsp;trọn&nbsp;vẹn!</p>
   <form class="rsvp" id="rsvpForm">
     <label for="guest">HỌ VÀ TÊN</label><input id="guest" required placeholder="Tên của bạn">
     <label for="attendance">BẠN SẼ THAM DỰ?</label><select id="attendance" style="width:100%;padding:13px;background:#fffdf8;color:#563c36;border:1px solid #d8c9b7"><option value="Sẽ tham dự">Mình sẽ đến chung vui</option><option value="Rất tiếc, không thể tham dự">Rất tiếc, mình không thể tham dự</option></select>
