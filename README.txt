@@ -9,9 +9,9 @@ Trang bia rieng; bam "Mo thiep moi" de mo thiep, nhac tu chay, hieu ung canh hoa
  3. Anh A9
  4. Thong tin nha trai & nha gai
  5. Chu re Phuoc Pham & Co dau To Uyen (groom.webp, bride.webp)
- 6. Le Vu Quy 20/12/2026 (invitation-page-1.png)
+ 6. Le Vu Quy 20/12/2026 (invitation-page-hoangyen.png, co ten khach)
  7. Anh A14
- 8. Le Thanh Hon 27/12/2026 (invitation-page-tanhon.png)
+ 8. Le Tan Hon 27/12/2026 (invitation-page-tanhon.png)
  9. Anh A4
 10. Tiec Bao Hy 09/01/2027 - White Palace (invitation-page-sg.png, co ten khach) + gio, dem nguoc, ban do
 11. Album "We keep this love in photograph" (album-01 -> album-13: A1-A12, them A7(1))
