@@ -2,6 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f7f3e9">
 <title>Tố Uyên & Phước Phạm | Wedding Invitation</title>
@@ -357,6 +358,11 @@ main > section{padding-left:var(--gutter)!important;padding-right:var(--gutter)!
 
 /* Không để chữ lẻ rớt dòng: chia đều các dòng của đoạn văn */
 .intro,.section p,.ceremony-sub,.family-addr{text-wrap:balance}
+.nowrap{white-space:nowrap}
+
+/* Ba ngày cưới luôn nằm trên một dòng */
+.invited-dates{white-space:nowrap}
+@media(max-width:520px){.invited-dates{font-size:clamp(9.5px,2.9vw,12px);letter-spacing:.08em}}
 </style>
 </head>
 <body class="locked">
@@ -403,16 +409,16 @@ main > section{padding-left:var(--gutter)!important;padding-right:var(--gutter)!
   <div class="family-cols">
     <div class="family-col">
       <p class="family-side">NHÀ TRAI</p>
-      <p class="family-parent">Ông Phạm Văn Lâm</p>
-      <p class="family-parent">Bà Huỳnh Thị Rợt</p>
-      <p class="family-addr">Ấp Rừng Dầu, xã Hậu Nghĩa, tỉnh Tây Ninh</p>
+      <p class="family-parent">Ông Phạm Văn&nbsp;Lâm</p>
+      <p class="family-parent">Bà Huỳnh Thị&nbsp;Rợt</p>
+      <p class="family-addr">Ấp Rừng Dầu, xã Hậu Nghĩa, tỉnh&nbsp;Tây&nbsp;Ninh</p>
     </div>
     <div class="family-divider" aria-hidden="true"></div>
     <div class="family-col">
       <p class="family-side">NHÀ GÁI</p>
-      <p class="family-parent">Ông Trương Văn Toàn</p>
-      <p class="family-parent">Bà Nguyễn Thị Thanh Huyền</p>
-      <p class="family-addr">Tdp Vân Sơn, phường An Nhơn, tỉnh Gia Lai</p>
+      <p class="family-parent">Ông Trương Văn&nbsp;Toàn</p>
+      <p class="family-parent">Bà Nguyễn Thị Thanh&nbsp;Huyền</p>
+      <p class="family-addr">Tdp Vân Sơn, phường An Nhơn, tỉnh&nbsp;Gia&nbsp;Lai</p>
     </div>
   </div>
 </section>
@@ -436,7 +442,7 @@ main > section{padding-left:var(--gutter)!important;padding-right:var(--gutter)!
 <section class="section reveal ceremony-section" id="leVuQuy">
   <p class="eyebrow">20 · 12 · 2026</p>
   <h2 class="script-title">Lễ Vu Quy</h2>
-  <p class="ceremony-sub">9:00 Chủ nhật · Tại tư gia nữ</p>
+  <p class="ceremony-sub"><span class="nowrap">9:00 Chủ nhật</span> · <span class="nowrap">Tại tư gia nữ</span></p>
   <div class="invite-pages exact-print-pages">
     <article class="invite-card exact-print-card" aria-label="Thiệp mời tiệc tại Nhà hàng Hoàng Yến">
       <img src="assets/invitation-page-hoangyen.png" alt="Thiệp mời tiệc tại Nhà hàng Hoàng Yến – Sảnh Hạnh Phúc ngày 20/12/2026" loading="lazy">
@@ -454,7 +460,7 @@ main > section{padding-left:var(--gutter)!important;padding-right:var(--gutter)!
 <section class="section reveal ceremony-section" id="leTanHon">
   <p class="eyebrow">27 · 12 · 2026</p>
   <h2 class="script-title">Lễ Tân Hôn</h2>
-  <p class="ceremony-sub">9:00 Chủ nhật · Tại tư gia nam</p>
+  <p class="ceremony-sub"><span class="nowrap">9:00 Chủ nhật</span> · <span class="nowrap">Tại tư gia nam</span></p>
   <div class="invite-pages exact-print-pages">
     <article class="invite-card exact-print-card" aria-label="Thiệp báo tin lễ tân hôn">
       <img src="assets/invitation-page-tanhon.png" alt="Thiệp báo tin lễ tân hôn ngày 27/12/2026" loading="lazy">
@@ -471,7 +477,7 @@ main > section{padding-left:var(--gutter)!important;padding-right:var(--gutter)!
 <section class="section event-page reveal ceremony-section" id="eventDetailsSG">
   <p class="eyebrow">09 · 01 · 2027</p>
   <h2 class="script-title">Tiệc Báo Hỷ</h2>
-  <p class="ceremony-sub">18:00 Thứ Bảy · White Palace, TP. Hồ Chí Minh</p>
+  <p class="ceremony-sub">18:00 Thứ&nbsp;Bảy · <span class="nowrap">White Palace,</span> <span class="nowrap">TP. Hồ Chí Minh</span></p>
   <div class="invite-pages exact-print-pages">
     <article class="invite-card exact-print-card" aria-label="Thiệp mời tiệc báo hỷ tại TP. Hồ Chí Minh">
       <img src="assets/invitation-page-sg.png" alt="Thiệp mời tiệc báo hỷ tại White Palace, TP. Hồ Chí Minh" loading="lazy">
@@ -482,7 +488,7 @@ main > section{padding-left:var(--gutter)!important;padding-right:var(--gutter)!
     <p class="event-time">18:00</p>
     <div class="event-date-line"><span class="weekday">THỨ BẢY</span><span class="sep"></span><span class="day">09</span><span class="sep"></span><span class="month">THÁNG 01</span></div>
     <div class="event-year">2027</div>
-    <p class="event-lunar">Nhằm ngày 2 tháng Chạp năm Bính Ngọ</p>
+    <p class="event-lunar">Nhằm ngày 2 tháng Chạp năm Bính&nbsp;Ngọ</p>
     <div class="event-schedule">
       <div><span>ĐÓN KHÁCH</span><strong>18:00</strong></div>
       <div><span>KHAI TIỆC</span><strong>19:00</strong></div>
@@ -497,7 +503,7 @@ main > section{padding-left:var(--gutter)!important;padding-right:var(--gutter)!
     <div class="rule"></div>
     <p class="eyebrow">Wedding venue</p>
     <div class="event-venue">WHITE PALACE – SẢNH NORA 3, TẦNG 2</div>
-    <p class="event-address">59 Võ Văn Kiệt, P. An Lạc, TP. Hồ Chí Minh</p>
+    <p class="event-address">59 Võ Văn Kiệt, P. An Lạc, <span class="nowrap">TP. Hồ Chí Minh</span></p>
     <button class="map-toggle" id="showMapSG" type="button" aria-expanded="false" aria-controls="weddingMapSG">⌖ XEM BẢN ĐỒ</button>
     <a class="map-directions" href="https://www.google.com/maps/dir/?api=1&destination=White+Palace+V%C3%B5+V%C4%83n+Ki%E1%BB%87t%2C+59+V%C3%B5+V%C4%83n+Ki%E1%BB%87t%2C+An+L%E1%BA%A1c%2C+B%C3%ACnh+T%C3%A2n%2C+H%E1%BB%93+Ch%C3%AD+Minh" target="_blank" rel="noopener">CHỈ ĐƯỜNG TRÊN GOOGLE MAPS ↗</a>
     <div class="map-frame-wrap" id="weddingMapSG"><iframe title="Bản đồ White Palace Võ Văn Kiệt" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=White+Palace+V%C3%B5+V%C4%83n+Ki%E1%BB%87t%2C+59+V%C3%B5+V%C4%83n+Ki%E1%BB%87t%2C+An+L%E1%BA%A1c%2C+B%C3%ACnh+T%C3%A2n%2C+H%E1%BB%93+Ch%C3%AD+Minh&output=embed"></iframe></div>
@@ -536,8 +542,8 @@ main > section{padding-left:var(--gutter)!important;padding-right:var(--gutter)!
 
 <!-- 12. Gửi lời chúc & xác nhận tham dự -->
 <section class="section soft reveal">
-  <p class="eyebrow">Your presence is our happiness</p><h2 class="script-title">Gửi lời chúc &amp; Xác nhận tham dự</h2>
-  <p class="intro" style="color:#8a7770">Trong khoảnh khắc thiêng liêng khi Uyên và Phước chính thức trở thành gia đình, sự hiện diện của bạn sẽ là một lời chúc phúc quý giá, làm cho ngày hạnh phúc ấy thêm&nbsp;trọn&nbsp;vẹn!</p>
+  <p class="eyebrow">Your presence is our&nbsp;happiness</p><h2 class="script-title">Gửi lời chúc &amp; Xác nhận tham dự</h2>
+  <p class="intro" style="color:#8a7770">Trong khoảnh khắc thiêng liêng khi Uyên và Phước chính thức trở thành gia đình, sự hiện diện của bạn sẽ là một lời chúc phúc quý giá, làm cho <span class="nowrap">ngày hạnh phúc ấy thêm trọn vẹn!</span></p>
   <form class="rsvp" id="rsvpForm">
     <label for="guest">HỌ VÀ TÊN</label><input id="guest" required placeholder="Tên của bạn">
     <label for="attendance">BẠN SẼ THAM DỰ?</label><select id="attendance" style="width:100%;padding:13px;background:#fffdf8;color:#563c36;border:1px solid #d8c9b7"><option value="Sẽ tham dự">Mình sẽ đến chung vui</option><option value="Rất tiếc, không thể tham dự">Rất tiếc, mình không thể tham dự</option></select>
@@ -547,7 +553,7 @@ main > section{padding-left:var(--gutter)!important;padding-right:var(--gutter)!
   </form>
 </section>
 </main>
-<footer class="footer"><p class="eyebrow">Together is a beautiful place to be</p><strong>Tố Uyên & Phước Phạm</strong><p>20 · 12 · 2026</p><small>CẢM ƠN BẠN ĐÃ ĐẾN CHUNG VUI</small></footer>
+<footer class="footer"><p class="eyebrow">Together is a beautiful place&nbsp;to&nbsp;be</p><strong>Tố Uyên & Phước Phạm</strong><p>20 · 12 · 2026</p><small>CẢM ƠN BẠN ĐÃ ĐẾN CHUNG VUI</small></footer>
 <audio id="bgMusic" src="assets/until-i-found-you.mp3" preload="auto" loop></audio>
 <button class="music" id="musicBtn" aria-label="Bật hoặc tắt nhạc">♫</button>
 <button class="music autoscroll-btn" id="autoScrollBtn" aria-label="Bật hoặc tắt tự động cuộn" aria-pressed="true">⇣</button>
