@@ -348,6 +348,12 @@ main > section{padding-left:var(--gutter)!important;padding-right:var(--gutter)!
 .hero-photo figure,.photo-block figure,.invited-card,.invite-pages,.exact-print-pages,.couple-grid,.family-cols,
 #eventDetailsSG .event-shell,.album-carousel,.rsvp{width:100%;max-width:var(--col)!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
 @media(max-width:520px){:root{--gutter:14px}}
+
+/* Album 17 ảnh: nút điều khiển gọn trong bề rộng cột */
+.album-controls{max-width:var(--col);flex-wrap:nowrap}
+.album-dots{gap:6px;flex-wrap:nowrap;min-width:0}
+.album-counter{white-space:nowrap}
+@media(max-width:520px){.album-controls{gap:8px}.album-dots{gap:4px}.album-dot{width:5px;height:5px}.album-dot.active{width:16px}.album-arrow{width:34px;height:34px;flex:0 0 34px}}
 </style>
 </head>
 <body class="locked">
@@ -512,12 +518,16 @@ main > section{padding-left:var(--gutter)!important;padding-right:var(--gutter)!
       <img src="assets/album-11.webp" alt="Ảnh cưới Tố Uyên và Phước Phạm 11" loading="lazy">
       <img src="assets/album-12.webp" alt="Ảnh cưới Tố Uyên và Phước Phạm 12" loading="lazy">
       <img src="assets/album-13.webp" alt="Ảnh cưới Tố Uyên và Phước Phạm 13" loading="lazy">
+      <img src="assets/album-14.webp" alt="Ảnh cưới Tố Uyên và Phước Phạm 14" loading="lazy">
+      <img src="assets/album-15.webp" alt="Ảnh cưới Tố Uyên và Phước Phạm 15" loading="lazy">
+      <img src="assets/album-16.webp" alt="Ảnh cưới Tố Uyên và Phước Phạm 16" loading="lazy">
+      <img src="assets/album-17.webp" alt="Ảnh cưới Tố Uyên và Phước Phạm 17" loading="lazy">
     </div>
     <div class="album-controls">
       <button class="album-arrow" id="albumPrev" type="button" aria-label="Ảnh trước">‹</button>
       <div class="album-dots" id="albumDots" aria-label="Chọn ảnh"></div>
       <button class="album-arrow" id="albumNext" type="button" aria-label="Ảnh tiếp theo">›</button>
-      <span class="album-counter" id="albumCounter">01 / 13</span>
+      <span class="album-counter" id="albumCounter">01 / 17</span>
     </div>
   </div>
 </section>
