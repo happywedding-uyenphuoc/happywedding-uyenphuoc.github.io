@@ -257,6 +257,11 @@ main > .section.soft{
 /* COVER AS A SEPARATE OPENING PAGE + PETAL BURST */
 body.locked{overflow:hidden}
 body.locked main,body.locked .footer,body.locked .music{display:none}
+.autoscroll-btn{bottom:74px;font-size:20px;line-height:1}
+.autoscroll-btn.on{background:var(--wine);color:#fffdf8;border-color:var(--wine)}
+.autoscroll-btn.on{animation:autoBob 1.6s ease-in-out infinite}
+@keyframes autoBob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@media(prefers-reduced-motion:reduce){.autoscroll-btn.on{animation:none}}
 .cover{position:fixed;inset:0;z-index:30;min-height:0;height:100%;overflow-y:auto;place-items:initial;transition:opacity 1s ease,visibility 1s ease}
 .cover-card{margin:auto;transition:transform 1s ease,opacity 1s ease;animation:coverIn 1.1s ease both}
 .cover.opened{opacity:0;visibility:hidden;pointer-events:none}
@@ -532,6 +537,7 @@ main > section{padding-left:var(--gutter)!important;padding-right:var(--gutter)!
 <footer class="footer"><p class="eyebrow">Together is a beautiful place to be</p><strong>Tố Uyên & Phước Phạm</strong><p>20 · 12 · 2026</p><small>CẢM ƠN BẠN ĐÃ ĐẾN CHUNG VUI</small></footer>
 <audio id="bgMusic" src="assets/until-i-found-you.mp3" preload="auto" loop></audio>
 <button class="music" id="musicBtn" aria-label="Bật hoặc tắt nhạc">♫</button>
+<button class="music autoscroll-btn" id="autoScrollBtn" aria-label="Bật hoặc tắt tự động cuộn" aria-pressed="true">⇣</button>
 <script>
 // Thu nhỏ tiêu đề nếu dài hơn khung để luôn nằm trên một dòng.
 function fitScriptTitles(){
@@ -658,5 +664,47 @@ document.querySelectorAll('.map-toggle').forEach(mapButton=>{const mapPanel=docu
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(e=>observer.observe(e));
 document.getElementById('rsvpForm').addEventListener('submit',e=>{e.preventDefault();const entry={name:guest.value,attendance:attendance.value,message:message.value,time:new Date().toISOString()};const list=JSON.parse(localStorage.getItem('wedding-rsvp-preview')||'[]');list.push(entry);localStorage.setItem('wedding-rsvp-preview',JSON.stringify(list));document.getElementById('formNote').textContent='Cảm ơn bạn! Phản hồi đã được lưu trên thiết bị này.';e.target.reset()});
+
+// TỰ ĐỘNG LƯỚT THIỆP sau khi bấm "Mở thiệp mời".
+// Lướt chậm từ trên xuống; khách chạm/cuộn thì tạm dừng, 4 giây sau tự chạy tiếp; tới cuối trang thì dừng.
+(function(){
+  const btn=document.getElementById('autoScrollBtn');
+  const SPEED=window.innerWidth<700?52:62;           // px mỗi giây
+  const RESUME_AFTER=4000;                            // ms không tương tác thì chạy tiếp
+  let enabled=false, userOff=false, running=false, pos=0, last=0, lastTouch=0, raf=0;
+  function atEnd(){return Math.ceil(window.scrollY+window.innerHeight)>=document.documentElement.scrollHeight-2}
+  function setBtn(){btn.classList.toggle('on',enabled&&!userOff);btn.setAttribute('aria-pressed',String(enabled&&!userOff));btn.textContent=(enabled&&!userOff)?'⇣':'⇣'}
+  function step(t){
+    if(!running) return;
+    if(!last){last=t;pos=window.scrollY}
+    const dt=Math.min(64,t-last); last=t;
+    const busy=Date.now()-lastTouch<RESUME_AFTER || document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+    if(busy){pos=window.scrollY}
+    else{
+      if(Math.abs(window.scrollY-pos)>3) pos=window.scrollY;
+      pos+=SPEED*dt/1000;
+      window.scrollTo({top:pos,behavior:'instant'});
+      if(atEnd()){stop();enabled=false;setBtn();return}
+    }
+    raf=requestAnimationFrame(step);
+  }
+  function start(){if(running||userOff) return;running=true;last=0;raf=requestAnimationFrame(step);setBtn()}
+  function stop(){running=false;cancelAnimationFrame(raf)}
+  ['wheel','touchstart','touchmove','keydown','mousedown'].forEach(ev=>window.addEventListener(ev,e=>{
+    if(e.target===btn) return; lastTouch=Date.now();
+  },{passive:true}));
+  btn.addEventListener('click',()=>{
+    if(!enabled){enabled=true;userOff=false;if(atEnd())window.scrollTo({top:0,behavior:'instant'});lastTouch=0;start();return}
+    userOff=!userOff;
+    if(userOff){stop()}else{lastTouch=0;start()}
+    setBtn();
+  });
+  window.startAutoScroll=function(){
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){setBtn();return}
+    enabled=true;userOff=false;lastTouch=0;start();
+  };
+  setBtn();
+})();
+document.getElementById('openInvite').addEventListener('click',()=>setTimeout(()=>window.startAutoScroll&&window.startAutoScroll(),2600));
 </script>
 </body></html>
